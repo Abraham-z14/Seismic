@@ -12,6 +12,10 @@ function Navbar() {
         Explore
       </NavLink>
 
+      <NavLink to="/locations">
+        Locations
+      </NavLink>
+
       <NavLink to="/about">
         About
       </NavLink>

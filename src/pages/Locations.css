@@ -1,0 +1,157 @@
+
+/* Regional location directory */
+
+.alphabet-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 24px 0;
+}
+
+.alphabet-filter button {
+  min-width: 36px;
+  padding: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.alphabet-filter button.selected {
+  color: var(--accent);
+  background: #143d3c;
+  border-color: var(--accent);
+}
+
+.location-summary {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.location-list {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.location-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 200ms, background 200ms;
+}
+
+.location-card:hover,
+.location-card:focus-within {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.location-toggle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 22px;
+  text-align: left;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.location-toggle:hover {
+  background: transparent;
+}
+
+.location-name {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.location-name strong {
+  color: var(--text);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.location-name span,
+.location-peak span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.location-peak {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.location-peak strong {
+  color: var(--accent);
+  font-size: 1.8rem;
+}
+
+.location-arrow {
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.location-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 0 22px 20px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.location-events {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+  animation: page-enter 250ms ease-out both;
+}
+
+.location-events > p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.location-disclaimer {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .location-toggle {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .location-stats {
+    padding: 0 16px 16px;
+  }
+
+  .location-events {
+    padding: 12px;
+  }
+
+  .location-peak strong {
+    font-size: 1.4rem;
+  }
+
+  .location-name strong {
+    font-size: 1rem;
+  }
+}
