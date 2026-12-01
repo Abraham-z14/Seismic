@@ -1,5 +1,6 @@
 
 import { NavLink } from 'react-router'
+import './Navbar.css'
 
 function Navbar() {
   return (
@@ -14,6 +15,10 @@ function Navbar() {
 
       <NavLink to="/locations">
         Locations
+      </NavLink>
+
+      <NavLink to="/compare">
+        Compare
       </NavLink>
 
       <NavLink to="/about">
