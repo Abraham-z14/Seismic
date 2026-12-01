@@ -1,0 +1,99 @@
+
+/* Interactive seismic map */
+
+.seismic-map-wrapper {
+  margin: 24px 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+}
+
+.map-toolbar span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.seismic-map {
+  width: 100%;
+  height: 550px;
+  background: var(--background);
+  isolation: isolate;
+}
+
+.seismic-map .leaflet-tile-pane {
+  filter: brightness(0.8) saturate(0.75);
+}
+
+.seismic-map .leaflet-bar a {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.seismic-map .leaflet-bar a:hover {
+  color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.seismic-map .leaflet-control-attribution {
+  color: var(--muted);
+  background: var(--background);
+}
+
+.seismic-map .leaflet-control-attribution a {
+  color: var(--accent);
+}
+
+.seismic-tooltip {
+  padding: 12px;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px #0005;
+  white-space: normal;
+  max-width: 250px;
+}
+
+.seismic-tooltip strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 18px;
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.map-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+  .seismic-map {
+    height: 400px;
+  }
+}

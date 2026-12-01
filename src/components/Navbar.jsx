@@ -21,6 +21,10 @@ function Navbar() {
         Compare
       </NavLink>
 
+      <NavLink to="/map">
+        World Map
+      </NavLink>
+
       <NavLink to="/about">
         About
       </NavLink>
