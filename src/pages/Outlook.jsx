@@ -1,8 +1,8 @@
-
 import { useMemo } from 'react'
 import { useEarthquakes } from '../hooks/useEarthquakes.js'
 import { analyzeActivity } from '../utils/activityAnalysis.js'
 import EarthquakeCard from '../components/EarthquakeCard.jsx'
+import AftershockForecasts from '../components/AftershockForecasts.jsx'
 import './Outlook.css'
 
 const DISTRIBUTION_LABELS = [
@@ -350,22 +350,7 @@ function Outlook() {
             )}
           </div>
 
-          <div className="outlook-panel">
-            <h3>Official aftershock forecasts</h3>
-
-            <p>
-              Event-specific USGS forecast integration
-              is not yet available in Seismic.
-            </p>
-
-            <a
-              href="https://earthquake.usgs.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit the USGS Earthquake Hazards Program ↗
-            </a>
-          </div>
+          <AftershockForecasts earthquakes={earthquakes} />
 
           <div className="outlook-panel">
             <h3>Methodology and limitations</h3>
