@@ -1,0 +1,222 @@
+
+/* Official USGS aftershock forecasts */
+
+.forecast-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.forecast-controls label {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.forecast-controls select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.forecast-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.forecast-results {
+  display: grid;
+  gap: 22px;
+  animation: page-enter 300ms ease-out both;
+}
+
+.forecast-mainshock {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  background: linear-gradient(
+    135deg,
+    var(--background),
+    #19333e
+  );
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.forecast-mainshock > strong {
+  color: var(--accent);
+  font-size: 3rem;
+}
+
+.forecast-mainshock h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.forecast-metadata {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 220px), 1fr)
+  );
+  gap: 12px;
+}
+
+.forecast-metadata > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.forecast-metadata span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.forecast-metadata strong {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.forecast-periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.forecast-periods button {
+  flex: 1 1 100px;
+  padding: 12px;
+}
+
+.forecast-periods button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #143d3c;
+}
+
+.forecast-window {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.forecast-probabilities {
+  display: grid;
+  gap: 22px;
+}
+
+.forecast-probability {
+  display: grid;
+  gap: 10px;
+}
+
+.forecast-probability-label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.forecast-probability-label strong:last-child {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-probability small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.forecast-track {
+  height: 12px;
+  overflow: hidden;
+  background: var(--background);
+  border-radius: 6px;
+}
+
+.forecast-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+  transition: width 300ms ease;
+}
+
+.forecast-larger-event {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.forecast-larger-event span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.forecast-larger-event strong {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.forecast-warning {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid #fbbf24;
+  background: var(--background);
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+.forecast-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .forecast-mainshock {
+    padding: 18px;
+  }
+
+  .forecast-mainshock > strong {
+    font-size: 2.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forecast-results {
+    animation: none;
+  }
+
+  .forecast-fill {
+    transition: none;
+  }
+}

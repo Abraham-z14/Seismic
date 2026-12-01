@@ -1,184 +1,420 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
+
+/* Shared application layout */
+
+.site-header {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+}
+
+.site-header h1 {
   color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  font-size: 2.5rem;
+  letter-spacing: -1.5px;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+.site-header p {
+  color: var(--muted);
+  margin-top: 4px;
 }
 
-#center {
+.route-view {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+  animation: page-enter 300ms ease-out both;
+}
+
+.route-view h2 {
+  font-size: 1.65rem;
+  margin-bottom: 12px;
+}
+
+.route-view section > p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Navigation */
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar a {
+  color: var(--muted);
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 200ms, border-color 200ms;
+}
+
+.navbar a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navbar a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Search and filtering */
+
+.filter-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 24px;
+  margin: 24px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.filter-controls label {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
   gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.filter-controls label:first-child {
+  grid-column: 1 / -1;
 }
 
-.ticks {
-  position: relative;
+.filter-controls input,
+.filter-controls select {
   width: 100%;
+  padding: 12px;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.filter-controls input::placeholder {
+  color: var(--muted);
+}
+
+button {
+  padding: 12px 20px;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background 200ms, border-color 200ms;
+}
+
+button:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.filter-controls button {
+  align-self: end;
+}
+
+/* Earthquake cards */
+
+.earthquake-list {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.earthquake-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: background 200ms,
+    border-color 200ms, transform 200ms;
+}
+
+.earthquake-card:hover {
+  background: var(--surface-hover);
+  border-color: #3b6470;
+  transform: translateY(-2px);
+}
+
+.magnitude-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  background: #1e303d;
+  border-radius: 10px;
+}
+
+.magnitude-badge strong {
+  font-size: 1.5rem;
+}
+
+.magnitude-badge span {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.magnitude-low {
+  color: #2dd4bf;
+}
+
+.magnitude-medium {
+  color: #fbbf24;
+}
+
+.magnitude-high {
+  color: #fb7185;
+}
+
+.magnitude-unknown {
+  color: var(--muted);
+}
+
+.earthquake-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.earthquake-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.earthquake-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.earthquake-info a {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+}
+
+/* Loading and error states */
+
+[role="status"],
+[role="alert"] {
+  padding: 20px;
+  margin: 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.route-view [role="alert"] {
+  color: #fda4af;
+  border-color: #9f475a;
+}
+
+/* Page transition */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 24px 16px 0;
   }
+
+  .route-view {
+    padding: 24px 16px;
+  }
+
+  .site-header h1 {
+    font-size: 2rem;
+  }
+
+  .filter-controls {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .earthquake-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .magnitude-badge {
+    width: 54px;
+    height: 54px;
+  }
+
+  .magnitude-badge strong {
+    font-size: 1.2rem;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Individual earthquake analysis */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+.eyebrow {
+  color: var(--accent) !important;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.magnitude-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  margin: 24px 0;
+  background: linear-gradient(
+    135deg,
+    var(--surface),
+    #142f3b
+  );
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.magnitude-hero > span {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.8rem;
+}
+
+.magnitude-hero strong {
+  font-size: 4rem;
+  line-height: 1.2;
+}
+
+.magnitude-hero small {
+  color: var(--muted);
+}
+
+.seismic-wave {
+  width: 100%;
+  height: 80px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px #2dd4bf55);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 200px), 1fr)
+  );
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.detail-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 110px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 200ms,
+    background 200ms;
+}
+
+.detail-metric:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.detail-metric span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.detail-metric strong {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.detail-panel {
+  padding: 24px;
+  margin: 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.detail-panel h3 {
+  margin-bottom: 14px;
+}
+
+.detail-panel p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.product-list span {
+  padding: 8px 12px;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.report-link {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }

@@ -1,0 +1,165 @@
+
+/* Earthquake comparative analysis */
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.comparison-picker,
+.comparison-event,
+.comparison-analysis {
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.comparison-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comparison-picker label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.comparison-picker input,
+.comparison-picker select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.comparison-picker small {
+  color: var(--muted);
+}
+
+.comparison-event {
+  border-top: 3px solid var(--accent);
+  animation: page-enter 300ms ease-out both;
+}
+
+.comparison-event:nth-child(2) {
+  border-top-color: #60a5fa;
+}
+
+.comparison-event h3 {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.comparison-magnitude {
+  display: block;
+  margin: 16px 0;
+  color: var(--accent);
+  font-size: 3.5rem;
+  overflow-wrap: anywhere;
+}
+
+.comparison-event:nth-child(2)
+.comparison-magnitude {
+  color: #60a5fa;
+}
+
+.comparison-event p {
+  color: var(--muted);
+}
+
+.comparison-measurements {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.comparison-measurements div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.comparison-measurements dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.comparison-measurements dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.comparison-results {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 190px), 1fr)
+  );
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.comparison-results > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.comparison-results span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.comparison-results strong {
+  color: var(--accent);
+  font-size: 1.7rem;
+  overflow-wrap: anywhere;
+}
+
+.comparison-conclusion {
+  margin: 16px 0;
+  line-height: 1.6;
+}
+
+.comparison-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-picker,
+  .comparison-event,
+  .comparison-analysis {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-event {
+    animation: none;
+  }
+}

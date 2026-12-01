@@ -1,0 +1,4 @@
+.navbar {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
