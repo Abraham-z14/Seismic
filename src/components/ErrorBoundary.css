@@ -1,0 +1,28 @@
+
+/* Application error recovery */
+
+.error-boundary {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid #fb7185;
+  border-radius: 14px;
+}
+
+.error-boundary h2 {
+  margin-bottom: 20px;
+}
+
+.error-boundary p {
+  color: var(--muted);
+  margin: 14px 0;
+  line-height: 1.6;
+}
+
+.error-boundary-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
