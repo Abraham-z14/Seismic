@@ -4,34 +4,33 @@ import {
   Routes,
   Route,
   Link,
+  useLocation,
 } from 'react-router'
 
 import Navbar from './components/Navbar.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Explore from './pages/Explore.jsx'
 import './App.css'
 
-function App() {
+function AppLayout() {
+  const location = useLocation()
+
   return (
-    <BrowserRouter>
-      <header>
+    <>
+      <header className="site-header">
         <h1>Seismic</h1>
         <p>Global Earthquake Activity Monitor</p>
         <Navbar />
       </header>
 
-      <main>
+      <main
+        className="route-view"
+        key={location.pathname}
+      >
         <Routes>
           <Route path="/" element={<Dashboard />} />
 
-          <Route
-            path="/explore"
-            element={
-              <section>
-                <h2>Explore Earthquakes</h2>
-                <p>Search and filtering coming soon.</p>
-              </section>
-            }
-          />
+          <Route path="/explore" element={<Explore />} />
 
           <Route
             path="/about"
@@ -47,7 +46,7 @@ function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Visit USGS
+                  Visit USGS ↗
                 </a>
               </section>
             }
@@ -65,6 +64,14 @@ function App() {
           />
         </Routes>
       </main>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppLayout />
     </BrowserRouter>
   )
 }

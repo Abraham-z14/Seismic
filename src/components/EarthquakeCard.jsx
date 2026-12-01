@@ -1,33 +1,57 @@
 
 function EarthquakeCard({ earthquake }) {
   const { properties, geometry } = earthquake
+  const magnitude = properties.mag
   const depth = geometry?.coordinates?.[2]
+
+  const magnitudeClass = !Number.isFinite(magnitude)
+    ? 'magnitude-unknown'
+    : magnitude >= 6
+      ? 'magnitude-high'
+      : magnitude >= 4
+        ? 'magnitude-medium'
+        : 'magnitude-low'
 
   return (
     <article className="earthquake-card">
-      <h2>{properties.place ?? 'Unknown location'}</h2>
+      <div className={`magnitude-badge ${magnitudeClass}`}>
+        <strong>
+          {magnitude?.toFixed(1) ?? 'N/A'}
+        </strong>
+        <span>MAG</span>
+      </div>
 
-      <p>
-        Magnitude: {properties.mag?.toFixed(1) ?? 'Unavailable'}
-      </p>
+      <div className="earthquake-info">
+        <h3>{properties.place ?? 'Unknown location'}</h3>
 
-      <p>
-        Depth: {depth == null ? 'Unavailable' : `${depth.toFixed(1)} km`}
-      </p>
+        <div className="earthquake-meta">
+          <span>
+            Depth: {depth == null
+              ? 'Unavailable'
+              : `${depth.toFixed(1)} km`}
+          </span>
 
-      <p>
-        Time: {new Date(properties.time).toLocaleString()}
-      </p>
+          <span>
+            {properties.time == null
+              ? 'Time unavailable'
+              : new Date(properties.time).toLocaleString()}
+          </span>
 
-      <p>Status: {properties.status ?? 'Unknown'}</p>
+          <span>
+            Status: {properties.status ?? 'Unknown'}
+          </span>
+        </div>
 
-      <a
-        href={properties.url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View USGS report
-      </a>
+        {properties.url && (
+          <a
+            href={properties.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View USGS report ↗
+          </a>
+        )}
+      </div>
     </article>
   )
 }

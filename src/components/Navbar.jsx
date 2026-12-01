@@ -7,11 +7,11 @@ function Navbar() {
       <NavLink to="/" end>
         Dashboard
       </NavLink>
-      {' | '}
+
       <NavLink to="/explore">
         Explore
       </NavLink>
-      {' | '}
+
       <NavLink to="/about">
         About
       </NavLink>
