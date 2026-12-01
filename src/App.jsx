@@ -1,55 +1,71 @@
 
-import { useEarthquakes } from './hooks/useEarthquakes.js'
-import EarthquakeCard from './components/EarthquakeCard.jsx'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+} from 'react-router'
+
+import Navbar from './components/Navbar.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import './App.css'
 
 function App() {
-  const {
-    earthquakes,
-    metadata,
-    loading,
-    error,
-  } = useEarthquakes('day')
-
   return (
-    <main>
+    <BrowserRouter>
       <header>
         <h1>Seismic</h1>
         <p>Global Earthquake Activity Monitor</p>
+        <Navbar />
       </header>
 
-      {loading && <p role="status">Loading earthquake data...</p>}
+      <main>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
 
-      {error && <p role="alert">{error}</p>}
+          <Route
+            path="/explore"
+            element={
+              <section>
+                <h2>Explore Earthquakes</h2>
+                <p>Search and filtering coming soon.</p>
+              </section>
+            }
+          />
 
-      {!loading && !error && (
-        <section>
-          <h2>Earthquakes in the past 24 hours</h2>
+          <Route
+            path="/about"
+            element={
+              <section>
+                <h2>About Seismic</h2>
+                <p>
+                  Seismic is an earthquake monitoring application
+                  powered by public USGS earthquake data.
+                </p>
+                <a
+                  href="https://earthquake.usgs.gov/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit USGS
+                </a>
+              </section>
+            }
+          />
 
-          <p>Total events: {earthquakes.length}</p>
-
-          {metadata?.generated && (
-            <p>
-              Feed generated:{' '}
-              {new Date(metadata.generated).toLocaleString()}
-            </p>
-          )}
-
-          {earthquakes.length === 0 ? (
-            <p>No earthquake events found.</p>
-          ) : (
-            <div className="earthquake-list">
-              {earthquakes.map(earthquake => (
-                <EarthquakeCard
-                  key={earthquake.id}
-                  earthquake={earthquake}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-    </main>
+          <Route
+            path="*"
+            element={
+              <section>
+                <h2>Page Not Found</h2>
+                <p>The requested page does not exist.</p>
+                <Link to="/">Return to Dashboard</Link>
+              </section>
+            }
+          />
+        </Routes>
+      </main>
+    </BrowserRouter>
   )
 }
 
