@@ -1,4 +1,6 @@
+
 import { Link } from 'react-router'
+import EarthquakeQuickInfo from './EarthquakeQuickInfo.jsx'
 
 function EarthquakeCard({ earthquake }) {
   const { properties, geometry } = earthquake
@@ -17,23 +19,28 @@ function EarthquakeCard({ earthquake }) {
     <article className="earthquake-card">
       <div className={`magnitude-badge ${magnitudeClass}`}>
         <strong>
-          {magnitude?.toFixed(1) ?? 'N/A'}
+          {Number.isFinite(magnitude)
+            ? magnitude.toFixed(1)
+            : 'N/A'}
         </strong>
+
         <span>MAG</span>
       </div>
 
       <div className="earthquake-info">
         <h3>
-  <Link to={`/earthquake/${encodeURIComponent(earthquake.id)}`}>
-    {properties.place ?? 'Unknown location'}
-  </Link>
-</h3>
+          <Link
+            to={`/earthquake/${encodeURIComponent(earthquake.id)}`}
+          >
+            {properties.place ?? 'Unknown location'}
+          </Link>
+        </h3>
 
         <div className="earthquake-meta">
           <span>
-            Depth: {depth == null
-              ? 'Unavailable'
-              : `${depth.toFixed(1)} km`}
+            Depth: {Number.isFinite(depth)
+              ? `${depth.toFixed(1)} km`
+              : 'Unavailable'}
           </span>
 
           <span>
@@ -46,6 +53,8 @@ function EarthquakeCard({ earthquake }) {
             Status: {properties.status ?? 'Unknown'}
           </span>
         </div>
+
+        <EarthquakeQuickInfo earthquake={earthquake} />
 
         {properties.url && (
           <a

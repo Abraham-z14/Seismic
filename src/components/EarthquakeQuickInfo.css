@@ -1,0 +1,96 @@
+
+/* Compact earthquake information preview */
+
+.quick-info {
+  margin-top: 12px;
+}
+
+.quick-info-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.quick-info-trigger:hover,
+.quick-info-trigger[aria-expanded="true"] {
+  background: var(--background);
+  border-color: var(--accent);
+}
+
+.quick-info-panel {
+  max-width: 360px;
+  padding: 16px;
+  margin-top: 10px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  animation: quick-info-enter 180ms ease-out both;
+}
+
+.quick-info-panel[hidden] {
+  display: none;
+}
+
+.quick-info-panel h4 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.quick-info-panel dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.quick-info-panel dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.quick-info-panel dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.quick-info-panel dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.quick-info-panel small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+@keyframes quick-info-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-info-panel {
+    animation: none;
+  }
+}
