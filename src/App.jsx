@@ -10,6 +10,7 @@ import {
 import Navbar from './components/Navbar.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Explore from './pages/Explore.jsx'
+import EarthquakeDetails from './pages/EarthquakeDetails.jsx'
 import './App.css'
 
 function AppLayout() {
@@ -31,6 +32,10 @@ function AppLayout() {
           <Route path="/" element={<Dashboard />} />
 
           <Route path="/explore" element={<Explore />} />
+          <Route
+  path="/earthquake/:id"
+  element={<EarthquakeDetails />}
+/>
 
           <Route
             path="/about"

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 
 function EarthquakeCard({ earthquake }) {
   const { properties, geometry } = earthquake
@@ -22,7 +23,11 @@ function EarthquakeCard({ earthquake }) {
       </div>
 
       <div className="earthquake-info">
-        <h3>{properties.place ?? 'Unknown location'}</h3>
+        <h3>
+  <Link to={`/earthquake/${encodeURIComponent(earthquake.id)}`}>
+    {properties.place ?? 'Unknown location'}
+  </Link>
+</h3>
 
         <div className="earthquake-meta">
           <span>

@@ -31,3 +31,36 @@ export async function fetchEarthquakes(period = 'day', signal) {
 
   return data
 }
+
+
+export async function fetchEarthquakeDetails(id, signal) {
+  if (typeof id !== 'string' || !id.trim()) {
+    throw new Error('Invalid earthquake ID.')
+  }
+
+  const url =
+    'https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/' +
+    `${encodeURIComponent(id.trim())}.geojson`
+
+  const response = await fetch(url, { signal })
+
+  if (response.status === 404) {
+    throw new Error('Earthquake details not found.')
+  }
+
+  if (!response.ok) {
+    throw new Error(`USGS request failed: HTTP ${response.status}`)
+  }
+
+  const data = await response.json()
+
+  if (
+    data.type !== 'Feature' ||
+    !data.properties ||
+    !data.geometry
+  ) {
+    throw new Error('Invalid earthquake details received.')
+  }
+
+  return data
+}
