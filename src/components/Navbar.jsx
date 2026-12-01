@@ -25,6 +25,10 @@ function Navbar() {
         World Map
       </NavLink>
 
+      <NavLink to="/outlook">
+        Outlook
+      </NavLink>
+
       <NavLink to="/about">
         About
       </NavLink>

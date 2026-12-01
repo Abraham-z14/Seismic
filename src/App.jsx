@@ -13,6 +13,7 @@ import Explore from './pages/Explore.jsx'
 import Locations from './pages/Locations.jsx'
 import Compare from './pages/Compare.jsx'
 import WorldMap from './pages/WorldMap.jsx'
+import Outlook from './pages/Outlook.jsx'
 import EarthquakeDetails from './pages/EarthquakeDetails.jsx'
 import './App.css'
 
@@ -41,6 +42,8 @@ function AppLayout() {
           <Route path="/compare" element={<Compare />} />
 
           <Route path="/map" element={<WorldMap />} />
+
+          <Route path="/outlook" element={<Outlook />} />
 
           <Route
             path="/earthquake/:id"
