@@ -1,4 +1,11 @@
 
+const LOCATION_ALIASES = new Map([
+  ['ca', 'California'],
+  ['california', 'California'],
+  ['mx', 'Mexico'],
+  ['mexico', 'Mexico'],
+])
+
 export function getLocationGroup(place) {
   if (typeof place !== 'string' || !place.trim()) {
     return 'Unknown location'
@@ -9,7 +16,15 @@ export function getLocationGroup(place) {
     .map(part => part.trim())
     .filter(Boolean)
 
-  return parts[parts.length - 1] ?? 'Unknown location'
+  const label = parts[parts.length - 1]
+
+  if (!label) {
+    return 'Unknown location'
+  }
+
+  return LOCATION_ALIASES.get(
+    label.toLowerCase()
+  ) ?? label
 }
 
 export function groupEarthquakesByLocation(earthquakes) {
@@ -42,6 +57,7 @@ export function groupEarthquakesByLocation(earthquakes) {
 
       return {
         ...group,
+
         count: group.earthquakes.length,
 
         maxMagnitude: magnitudes.length
